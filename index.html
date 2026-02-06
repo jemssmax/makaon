@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Poll</title>
+
+<style>
+  body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #b3e5fc, #f8bbd0);
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 18px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    position: absolute;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #81d4fa, #f48fb1);
+    color: white;
+    transition: 0.2s;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Fishcracker or Patata?</h1>
+  <p>° Pili ug unsa imong kaonon sugtan tika ❤️</p>
+
+  <button class="btn" id="fish">Fishcracker</button>
+  <button class="btn" id="patata">Patata</button>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.btn');
+
+  buttons.forEach(btn => {
+    moveButton(btn);
+
+    btn.addEventListener('mouseover', () => moveButton(btn));
+    btn.addEventListener('click', () => moveButton(btn));
+  });
+
+  function moveButton(button) {
+    const card = document.querySelector('.card');
+    const maxX = card.clientWidth - button.offsetWidth;
+    const maxY = card.clientHeight - button.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    button.style.left = randomX + 'px';
+    button.style.top = randomY + 'px';
+  }
+</script>
+
+</body>
+</html>
